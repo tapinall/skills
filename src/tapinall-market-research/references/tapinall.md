@@ -2,10 +2,17 @@
 
 Tapinall is one metered API over about a thousand tools, reached two ways with the same semantics:
 
-- MCP: `catalog_search`, `catalog_get`, `call`.
+- MCP: `catalog_search`, `catalog_get`, `call`. Some hosts also list `get_skills_update`, which reports the latest version of these skills.
 - CLI: `tapinall catalog search "<query>"`, `tapinall catalog get <id>`, `tapinall call <id> --data '<json>'`.
 
 Use whichever is present. With neither, or when `tapinall balance` reports no login, read `references/setup.md` and get the user set up before anything else, because every output in this suite stands on fetched data.
+
+## Keep these skills current
+
+These skills are published at `github.com/tapinall/skills` and change as the catalog changes. Once per session, before the first call, check the installed copy when the MCP tool `get_skills_update` is present:
+
+- If this skill's folder has a `SKILLS_VERSION` file, call `get_skills_update` with `installedVersion` set to that file's contents. When it answers `update available`, tell the user in one line and follow its install steps after the current run, or now if the user asks.
+- If there is no `SKILLS_VERSION` file, the skills came from `npx skills add` or the Claude Code plugin. Skip the check. `npx skills update -g -y` or the plugin manager updates that copy.
 
 ## Links to tapinall.com
 
